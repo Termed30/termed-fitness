@@ -613,6 +613,7 @@ export function renderOnboarding(root) {
     </ol>
     <button class="btn primary big" data-act="finish" ${t ? '' : 'disabled'}>Plan starten</button>
     <label class="link center">Neues Handy? Sicherung laden<input type="file" accept="application/json" id="o-restore" hidden></label>
+    <button class="link center" data-act="demo">Noch kein Plan? Mit Beispielplan ausprobieren</button>
     ${location.hostname === 'localhost' || location.hostname === '127.0.0.1' ? '<button class="link" data-act="dev">Test-PDFs aus _private laden</button>' : ''}
   </section>`;
 
@@ -655,6 +656,13 @@ export function renderOnboarding(root) {
       if (onb.nutrition) await applyImport(onb.nutrition);
       await saveSettings();
       onb = { training: null, nutrition: null };
+      go('#/heute');
+    }
+    if (el.dataset.act === 'demo') {
+      const { demoPlan } = await import('./demo-plan.js');
+      S.settings.seasonStart = root.querySelector('#o-season').value || S.settings.seasonStart;
+      await applyImport({ type: 'training', data: demoPlan() });
+      await saveSettings();
       go('#/heute');
     }
     if (el.dataset.act === 'dev') {

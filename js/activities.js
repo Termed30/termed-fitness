@@ -91,7 +91,7 @@ export function catalog() {
   }
   const st = stretchExercises();
   if (st.length) out.push({ id: 'stretch', kind: 'recovery', group: 'recovery', title: 'Stretching', short: 'Stretching', mode: 'routine', minutes: [Math.max(10, Math.round(st.length * 1.5)), Math.max(15, st.length * 2)], count: st.length });
-  out.push({ id: 'ball', kind: 'habit', group: 'habit', title: 'Ballarbeit', short: 'Ball', note: 'In der RicFit-App' });
+  out.push({ id: 'ball', kind: 'habit', group: 'habit', title: 'Ballarbeit', short: 'Ball', note: 'Mit dem Ball, nach deinem Plan' });
   out.push({ id: 'tv', kind: 'habit', group: 'habit', title: 'TV-Stretches', short: 'TV-Stretch', note: 'Am Abend, eigenes Dokument vom Coach' });
   out.push({ id: 'rest', kind: 'rest', group: 'rest', title: 'Ruhetag', short: 'Ruhe' });
   return out;

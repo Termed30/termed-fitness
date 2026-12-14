@@ -199,6 +199,7 @@
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = Info.plist;
+				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
 				INFOPLIST_KEY_NSCalendarsWriteOnlyAccessUsageDescription = "Damit die App Erinnerungen für Training, Kreatin und Check-in in deinen Kalender einträgt.";
 				INFOPLIST_KEY_NSCameraUsageDescription = "Für Fortschrittsfotos nach dem Training.";
 				INFOPLIST_KEY_NSPhotoLibraryUsageDescription = "Um Fortschritts- und Vorbild-Bilder auszuwählen.";
@@ -231,6 +232,7 @@
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = Info.plist;
+				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
 				INFOPLIST_KEY_NSCalendarsWriteOnlyAccessUsageDescription = "Damit die App Erinnerungen für Training, Kreatin und Check-in in deinen Kalender einträgt.";
 				INFOPLIST_KEY_NSCameraUsageDescription = "Für Fortschrittsfotos nach dem Training.";
 				INFOPLIST_KEY_NSPhotoLibraryUsageDescription = "Um Fortschritts- und Vorbild-Bilder auszuwählen.";
