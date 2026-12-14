@@ -6,7 +6,7 @@ import {
   esc, fmtNum, isoDate, parseIso, addDays, mondayOf, fmtDayShort, parseDecimal, avg, fmtShortDate, fmtDuration, daysBetween,
 } from './util.js';
 import { icon } from './icons.js';
-import { go, toast, centerCircle } from './ui.js';
+import { go, toast, centerCircle, inNativeApp, addToCalendarNative } from './ui.js';
 import { readPdf, applyImport, defaultStart } from './importer.js';
 import { savePhoto, hydratePhotos, deletePhoto } from './photos.js';
 import { db } from './db.js';
@@ -276,7 +276,7 @@ export function renderMore(root, params = {}) {
         const on = !(S.settings.habitsOff || []).includes(h.id);
         return `<li><span>${esc(h.title)} <span class="group">${h.own ? 'eigene' : esc(h.group)}</span></span>
           <span class="row">${h.own ? `<button class="btn-icon sm ghost" data-act="hb-del" data-id="${esc(h.id)}" aria-label="${esc(h.title)} löschen">${icon('trash-2', 16)}</button>` : ''}
-          <input type="checkbox" class="switch" data-act="hb-on" data-id="${esc(h.id)}" ${on ? 'checked' : ''} aria-label="${esc(h.title)} aktiv"></span></li>`;
+          <label class="switch-hit"><input type="checkbox" class="switch" data-act="hb-on" data-id="${esc(h.id)}" ${on ? 'checked' : ''} aria-label="${esc(h.title)} aktiv"></label></span></li>`;
       }).join('')}</ul>
       <div class="row"><input class="grow hb-new" id="hb-new" maxlength="48" placeholder="Eigener Habit, z. B. 10 Minuten Mobility"><button class="btn secondary" data-act="hb-add">${icon('plus')} Dazu</button></div>
     </div>
@@ -310,7 +310,7 @@ export function renderMore(root, params = {}) {
 
     <div class="section-head"><h2>Apple Health</h2></div>
     <div class="card form health">
-      <p class="small">Eine Web-App darf Apple Health nicht direkt lesen. Mit einem Kurzbefehl schickt dein iPhone Schlaf, Schritte und Ruhepuls jeden Morgen automatisch hierher.</p>
+      <p class="small">${inNativeApp ? 'Die App liest Apple Health nicht selbst.' : 'Eine Web-App darf Apple Health nicht direkt lesen.'} Mit einem Kurzbefehl schickt dein iPhone Schlaf, Schritte und Ruhepuls jeden Morgen automatisch hierher.</p>
       <details>
         <summary>Kurzbefehl einrichten, 5 Minuten</summary>
         <ol>
@@ -500,7 +500,8 @@ function downloadIcs() {
   const untilStr = `${icsDate(until, '23:59')}`;
   const BYDAY = ['MO', 'TU', 'WE', 'TH', 'FR', 'SA', 'SU'];
   const stamp = icsDate(new Date(), '00:00');
-  const ev = (uid, dt, rrule, title, desc) => [
+  const entries = [];
+  const ev = (uid, dt, rrule, title, desc) => entries.push({ title, notes: desc, start: dt, rule: rrule.includes('DAILY') ? 'daily' : 'weekly', until: untilStr }) && [
     'BEGIN:VEVENT', `UID:${uid}@ricfit-app`, `DTSTAMP:${stamp}`, `DTSTART:${dt}`, `DURATION:PT15M`, rrule, `SUMMARY:${title}`,
     `DESCRIPTION:${desc} ${appUrl}`, `URL:${appUrl}`,
     'BEGIN:VALARM', 'ACTION:DISPLAY', `DESCRIPTION:${title}`, 'TRIGGER:PT0M', 'END:VALARM', 'END:VEVENT',
@@ -519,6 +520,8 @@ function downloadIcs() {
     ev('checkin', icsDate(start, S.settings.checkinTime), `RRULE:FREQ=DAILY;UNTIL=${untilStr}`, 'Check-in: Wie war dein Tag', 'Schlaf, Wasser, Muskelkater eintragen. Was ist los heute?'),
     'END:VCALENDAR',
   ].join('\r\n');
+  // In the iPhone app the events go straight into the iOS calendar
+  if (addToCalendarNative(entries)) return;
   const blob = new Blob([ics], { type: 'text/calendar' });
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
@@ -547,7 +550,7 @@ async function downloadBackup() {
     photos: await Promise.all(photos.map(async (p) => ({ ...p, blob: await blobToDataUrl(p.blob), thumb: await blobToDataUrl(p.thumb) }))),
   };
   const file = new File([JSON.stringify(out)], `termed-fitness-sicherung-${isoDate()}.json`, { type: 'application/json' });
-  if (navigator.canShare?.({ files: [file] })) {
+  if (!inNativeApp && navigator.canShare?.({ files: [file] })) {
     try { await navigator.share({ files: [file], title: 'Termed Fitness Sicherung' }); return; } catch (e) { /* fall back to download */ }
   }
   const a = document.createElement('a');

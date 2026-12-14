@@ -7,6 +7,7 @@ import { renderActivity, leaveActivity } from './run.js';
 import { renderFood } from './food.js';
 import { renderPlayer, leaveWorkout } from './workout.js';
 import { keepAwake } from './ui.js';
+import { showThanksOnce } from './welcome.js';
 
 const TABS = [
   { route: '#/heute', label: 'Heute', icon: 'house' },
@@ -78,6 +79,7 @@ async function start() {
   await loadState();
   window.addEventListener('hashchange', route);
   await route();
+  showThanksOnce();
   if ('serviceWorker' in navigator && location.protocol === 'https:') {
     navigator.serviceWorker.register('sw.js').catch(() => {});
   }

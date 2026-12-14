@@ -70,9 +70,29 @@ export function chips(name, options, selected) {
     .join('')}</div>`;
 }
 
+// Inside the iPhone app (ios/), a native bridge handles what Safari cannot.
+const native = globalThis.webkit?.messageHandlers?.termed;
+function toNative(msg) {
+  try { native?.postMessage(msg); } catch (e) { /* bridge unavailable */ }
+}
+
+export const inNativeApp = !!native;
+
+// Inside the iPhone app: adds the reminders through EventKit. Returns false outside the app.
+export function addToCalendarNative(events) {
+  if (!native) return false;
+  toNative({ calendar: events });
+  return true;
+}
+
+export function haptic(kind = 'impact') {
+  toNative({ haptic: kind });
+}
+
 // Wake lock keeps the screen on during a workout.
 let wakeLock = null;
 export async function keepAwake(on) {
+  if (native) { toNative({ keepAwake: !!on }); return; }
   try {
     if (on && 'wakeLock' in navigator && !wakeLock) {
       wakeLock = await navigator.wakeLock.request('screen');
@@ -102,6 +122,7 @@ export function beep(times = 1, freq = 880) {
       o.stop(t + 0.22);
     }
   } catch (e) { /* no audio */ }
+  if (native) toNative({ haptic: times > 1 ? 'success' : 'impact' });
   try { navigator.vibrate?.(times > 1 ? [120, 80, 120] : 120); } catch (e) { /* no vibration */ }
 }
 

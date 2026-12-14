@@ -1,3 +1,7 @@
 _private/
 node_modules/
 .DS_Store
+
+# Xcode
+ios/**/xcuserdata/
+ios/build/

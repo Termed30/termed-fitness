@@ -771,3 +771,51 @@ details.card > summary { color: var(--ink-2); }
 .pl-num { font: 600 8px var(--font); fill: #24508A; text-anchor: middle; dominant-baseline: central; }
 .pl-shadow { fill: rgba(0, 0, 0, 0.25); }
 .levelup-img img, .role-img { object-position: center 20%; }
+
+/* Touch targets: at least 44 x 44 px for the thumb, without changing the look */
+.chip, .check-btn, .btn-icon, .link, .back, .hb-ctl, .video-out, .exv-tab, .wday, .tab { position: relative; }
+.chip::after, .check-btn::after, .btn-icon::after, .link::after, .back::after, .hb-ctl::after, .video-out::after, .exv-tab::after {
+  content: ''; position: absolute; left: 50%; top: 50%;
+  width: max(100%, 44px); height: max(100%, 44px); transform: translate(-50%, -50%);
+}
+.ex-list .ex-head { min-height: 44px; align-items: center; }
+.back { padding: 10px 0; margin: -10px 0 -6px; }
+.switch-hit { display: inline-flex; width: 44px; height: 44px; align-items: center; justify-content: center; cursor: pointer; margin-right: -10px; }
+.photo-grid .del { width: 40px; height: 40px; }
+.pill, .badge-text, .photo-grid figcaption { font-size: 12px; }
+small { font-size: max(12px, 0.85em); }
+.shop li .check { min-height: 44px; }
+/* Safari draws date and time inputs wider than their box */
+.field input, .field textarea, .field select { min-width: 0; max-width: 100%; }
+input[type="date"], input[type="time"] { -webkit-appearance: none; appearance: none; display: block; text-align: left; }
+
+/* Thank-you screen on the first start of the iPhone app */
+.thanks {
+  position: fixed; inset: 0; z-index: 200;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  padding: 32px 28px calc(32px + env(safe-area-inset-bottom));
+  background: var(--night); color: #F3EEE4; text-align: center;
+  opacity: 0; transition: opacity .3s ease;
+}
+.thanks.in { opacity: 1; }
+.thanks.out { opacity: 0; }
+.thanks-pitch { width: 200px; height: 200px; overflow: visible; margin-bottom: 28px; }
+.thanks-pitch .th-line, .thanks-pitch .th-ring { fill: none; stroke: #F3EEE4; stroke-width: 4; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; }
+.thanks-pitch .th-spot { fill: #F3EEE4; transform-origin: 100px 100px; transform: scale(0); }
+.thanks.in .th-line { animation: th-draw .6s cubic-bezier(.2,.7,.2,1) .15s forwards; }
+.thanks.in .th-ring { animation: th-draw .9s cubic-bezier(.2,.7,.2,1) .45s forwards; }
+.thanks.in .th-spot { animation: th-pop .45s cubic-bezier(.3,1.6,.5,1) 1.15s forwards; }
+.thanks-title, .thanks-text, .thanks-go { opacity: 0; transform: translateY(10px); }
+.thanks.in .thanks-title { animation: th-rise .5s ease 1.3s forwards; }
+.thanks.in .thanks-text { animation: th-rise .5s ease 1.45s forwards; }
+.thanks.in .thanks-go { animation: th-rise .5s ease 1.6s forwards; }
+.thanks-title { font-size: 44px; margin: 0 0 10px; color: #F3EEE4; }
+.thanks-text { max-width: 30ch; margin: 0 0 32px; color: rgba(243,238,228,.75); line-height: 1.5; }
+.thanks-go { min-width: 200px; background: #F3EEE4; color: var(--night); }
+@keyframes th-draw { to { stroke-dashoffset: 0; } }
+@keyframes th-pop { to { transform: scale(1); } }
+@keyframes th-rise { to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .thanks.in .th-line, .thanks.in .th-ring, .thanks.in .th-spot,
+  .thanks.in .thanks-title, .thanks.in .thanks-text, .thanks.in .thanks-go { animation-duration: .01s; animation-delay: 0s; }
+}

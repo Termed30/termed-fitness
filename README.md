@@ -13,6 +13,21 @@ Web-App fürs Handy. Sie macht aus den Trainings- und Ernährungsplänen von Ric
 - Für die nächste Phase lädst du einfach das neue Dokument hoch. Workouts, Wochenplan und Ziele werden neu aufgebaut, der Verlauf bleibt.
 - Apple Health kommt über einen Kurzbefehl dazu (Schlaf, Schritte, Ruhepuls), Erinnerungen über den Kalender.
 
+## Als iPhone-App
+
+Im Ordner `ios/` liegt eine kleine iPhone-App, die genau diese Web-App mitbringt. Sie läuft offline, hält beim Workout den Bildschirm an, vibriert bei Timern und gibt Sicherungen direkt an „In Dateien sichern“ weiter. Beim ersten Öffnen zeigt sie eine kurze Danke-Animation.
+
+Aufspielen mit der kostenlosen Apple-ID, ohne App Store:
+
+1. `ios/TermedFitness.xcodeproj` in Xcode öffnen.
+2. Unter **Signing & Capabilities** bei **Team** das „Personal Team“ wählen.
+3. iPhone per Kabel oder im selben WLAN verbinden, oben als Ziel wählen und auf ▶ klicken.
+4. Beim ersten Mal am iPhone: Einstellungen > Allgemein > VPN & Geräteverwaltung > Entwickler-App > Vertrauen.
+
+Mit der kostenlosen Apple-ID läuft die App 7 Tage. Danach in Xcode wieder auf ▶ klicken, die Daten bleiben erhalten. Die App hat ihren eigenen Speicher, getrennt von der Safari-Version. Wer umsteigt, macht in Safari unter „Mehr“ eine Sicherung und lädt sie in der App.
+
+Der Apple-Health-Kurzbefehl öffnet in der App die Adresse `termedfitness://sync?sleep=…&steps=…&rhr=…`.
+
 ## Datenschutz
 
 Die Pläne sind vertraulich und gehören RicFit LLC. Sie liegen nicht in diesem Repository. Die App liest sie auf dem Gerät ein und speichert alles in IndexedDB auf diesem Handy. Es gehen keine Daten an einen Server, nur die Videos laden von Vimeo oder YouTube.
